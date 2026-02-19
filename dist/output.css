@@ -1,0 +1,209 @@
+:root {
+    --primary-x: #60a5fa;
+    --primary-o: #f472b6;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --card-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    background: #020617;
+    /* This ensures the entire app container stays dead center */
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    color: #f8fafc;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Animated Background Blobs --- */
+.blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: 1; /* Keep behind the card */
+    opacity: 0.15;
+    animation: move 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.blob-1 { top: -10%; left: -10%; background: var(--primary-x); animation-duration: 25s; }
+.blob-2 { bottom: -10%; right: -10%; background: var(--primary-o); animation-duration: 20s; animation-delay: -5s; }
+.blob-3 { top: 40%; left: 40%; width: 350px; height: 350px; background: #4ade80; animation-duration: 30s; animation-delay: -10s; }
+
+@keyframes move {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(100px, 100px) scale(1.2); }
+}
+
+/* --- App Container & Glass Card --- */
+.app-container {
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+    padding: 3.5rem; /* Increased padding for better center feel */
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.game-header {
+    text-align: center;
+}
+
+.game-header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    background: linear-gradient(to bottom right, #fff, #64748b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status-badge {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.6rem 2.2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid var(--glass-border);
+    color: #94a3b8;
+    display: inline-block;
+}
+
+/* --- 3D Grid --- */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.box {
+    width: 110px; /* Slightly larger for a more professional presence */
+    height: 110px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.box:hover:empty {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-8px) scale(1.05);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.box:active {
+    transform: scale(0.9) translateY(2px);
+}
+
+.mark-x { color: var(--primary-x); text-shadow: 0 0 20px rgba(96, 165, 250, 0.5); }
+.mark-o { color: var(--primary-o); text-shadow: 0 0 20px rgba(244, 114, 182, 0.5); }
+
+.win-highlight {
+    background: rgba(74, 222, 128, 0.15) !important;
+    border-color: #4ade80 !important;
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(74, 222, 128, 0.2);
+}
+
+/* --- Footer & Restart Button --- */
+.game-footer {
+    height: 60px; /* Reserves space so card doesn't jump when button appears */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reset-btn {
+    background: #f8fafc;
+    color: #020617;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.reset-btn.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.reset-btn:hover {
+    transform: scale(1.08);
+    background: #ffffff;
+}
+/* --- 3D Intro Animation Logic --- */
+
+.perspective-container {
+    perspective: 1200px; /* Creates the 3D space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.intro-3d-animation {
+    /* Starts tilted and far away */
+    transform: rotateX(45deg) rotateZ(-25deg) translateZ(-200px);
+    opacity: 0;
+    animation: settleGrid 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    animation-delay: 0.5s; /* Small delay for the blobs to show first */
+}
+
+@keyframes settleGrid {
+    0% {
+        transform: rotateX(45deg) rotateZ(-25deg) translateZ(-200px);
+        opacity: 0;
+    }
+    100% {
+        transform: rotateX(0deg) rotateZ(0deg) translateZ(0);
+        opacity: 1;
+    }
+}
+
+/* Ensure the boxes maintain their 3D shadows during the move */
+.game-grid {
+    transform-style: preserve-3d;
+}
+
+.box {
+    /* Adding a slight lift during the intro */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Glass Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="input.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="app-container">
+        <section class="glass-card">
+            <header class="game-header">
+                <h1>Tic Tac Toe</h1>
+                <div id="status" class="status-badge">Player X's Turn</div>
+            </header>
+
+            <div class="perspective-container">
+    <div class="game-grid intro-3d-animation">
+        <div class="box" data-index="0"></div>
+        <div class="box" data-index="1"></div>
+        <div class="box" data-index="2"></div>
+        <div class="box" data-index="3"></div>
+        <div class="box" data-index="4"></div>
+        <div class="box" data-index="5"></div>
+        <div class="box" data-index="6"></div>
+        <div class="box" data-index="7"></div>
+        <div class="box" data-index="8"></div>
+    </div>
+</div>
+            <footer class="game-footer">
+                <button class="reset-btn" id="resetBtn">New Session</button>
+            </footer>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
